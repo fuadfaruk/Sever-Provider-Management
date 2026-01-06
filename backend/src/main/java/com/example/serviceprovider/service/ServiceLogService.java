@@ -5,6 +5,7 @@ import com.example.serviceprovider.entity.ServiceLog;
 import com.example.serviceprovider.repository.AppointmentRepository;
 import com.example.serviceprovider.repository.ServiceLogRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
@@ -18,15 +19,18 @@ public class ServiceLogService {
     @Autowired
     private AppointmentRepository appointmentRepository;
 
-    public Optional<ServiceLog> getLogByAppointmentId(Long appointmentId) {
+    public Optional<ServiceLog> getLogByAppointmentId(@NonNull Long appointmentId) {
         return logRepository.findByAppointmentId(appointmentId);
     }
 
-    public ServiceLog createLog(ServiceLog log) {
-        if (log.getAppointment() != null && log.getAppointment().getId() != null) {
-            Appointment appointment = appointmentRepository.findById(log.getAppointment().getId())
-                    .orElseThrow(() -> new RuntimeException("Appointment not found"));
-            log.setAppointment(appointment);
+    public ServiceLog createLog(@NonNull ServiceLog log) {
+        if (log.getAppointment() != null) {
+            Long appointmentId = log.getAppointment().getId();
+            if (appointmentId != null) {
+                Appointment appointment = appointmentRepository.findById(appointmentId)
+                        .orElseThrow(() -> new RuntimeException("Appointment not found"));
+                log.setAppointment(appointment);
+            }
         }
         return logRepository.save(log);
     }

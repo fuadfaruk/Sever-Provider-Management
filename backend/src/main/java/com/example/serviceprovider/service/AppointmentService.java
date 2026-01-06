@@ -7,10 +7,10 @@ import com.example.serviceprovider.repository.AppointmentRepository;
 import com.example.serviceprovider.repository.ClientRepository;
 import com.example.serviceprovider.repository.ServiceProviderRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class AppointmentService {
@@ -28,23 +28,30 @@ public class AppointmentService {
         return appointmentRepository.findAll();
     }
 
-    public Appointment createAppointment(Appointment appointment) {
+    public Appointment createAppointment(@NonNull Appointment appointment) {
         // Validate client and provider exist
-        if (appointment.getClient() != null && appointment.getClient().getId() != null) {
-            Client client = clientRepository.findById(appointment.getClient().getId())
-                    .orElseThrow(() -> new RuntimeException("Client not found"));
-            appointment.setClient(client);
+        if (appointment.getClient() != null) {
+            Long clientId = appointment.getClient().getId();
+            if (clientId != null) {
+                Client client = clientRepository.findById(clientId)
+                        .orElseThrow(() -> new RuntimeException("Client not found"));
+                appointment.setClient(client);
+            }
         }
-        if (appointment.getProvider() != null && appointment.getProvider().getId() != null) {
-            ServiceProvider provider = providerRepository.findById(appointment.getProvider().getId())
-                    .orElseThrow(() -> new RuntimeException("Provider not found"));
-            appointment.setProvider(provider);
+        if (appointment.getProvider() != null) {
+            Long providerId = appointment.getProvider().getId();
+            if (providerId != null) {
+                ServiceProvider provider = providerRepository.findById(providerId)
+                        .orElseThrow(() -> new RuntimeException("Provider not found"));
+                appointment.setProvider(provider);
+            }
         }
         return appointmentRepository.save(appointment);
     }
 
-    public Appointment updateStatus(Long id, Appointment.Status status) {
-        Appointment appointment = appointmentRepository.findById(id).orElseThrow(() -> new RuntimeException("Appointment not found"));
+    public Appointment updateStatus(@NonNull Long id, @NonNull Appointment.Status status) {
+        Appointment appointment = appointmentRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Appointment not found"));
         appointment.setStatus(status);
         return appointmentRepository.save(appointment);
     }

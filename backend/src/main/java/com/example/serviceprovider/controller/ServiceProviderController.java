@@ -3,6 +3,7 @@ package com.example.serviceprovider.controller;
 import com.example.serviceprovider.entity.ServiceProvider;
 import com.example.serviceprovider.service.ServiceProviderService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.lang.NonNull;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -21,22 +22,23 @@ public class ServiceProviderController {
     }
 
     @GetMapping("/{id}")
-    public ServiceProvider getProvider(@PathVariable Long id) {
+    public ServiceProvider getProvider(@NonNull @PathVariable Long id) {
         return providerService.getProviderById(id).orElseThrow(() -> new RuntimeException("Provider not found"));
     }
 
     @PostMapping
-    public ServiceProvider createProvider(@RequestBody ServiceProvider provider) {
+    public ServiceProvider createProvider(@NonNull @RequestBody ServiceProvider provider) {
         return providerService.createProvider(provider);
     }
 
     @PutMapping("/{id}")
-    public ServiceProvider updateProvider(@PathVariable Long id, @RequestBody ServiceProvider provider) {
+    public ServiceProvider updateProvider(@NonNull @PathVariable Long id,
+            @NonNull @RequestBody ServiceProvider provider) {
         return providerService.updateProvider(id, provider);
     }
 
     @DeleteMapping("/{id}")
-    public void deleteProvider(@PathVariable Long id) {
+    public void deleteProvider(@NonNull @PathVariable Long id) {
         providerService.deleteProvider(id);
     }
 }

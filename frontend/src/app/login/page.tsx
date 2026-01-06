@@ -34,23 +34,7 @@ export default function LoginPage() {
         },
     })
 
-    // Temporary mock handle for demo if backend isn't 100% ready/connected yet
-    const handleMockLogin = (e: React.FormEvent) => {
-        e.preventDefault()
-        if (username === "admin" && password === "admin") {
-            localStorage.setItem("token", "mock-token-admin")
-            localStorage.setItem("role", "ADMIN")
-            router.push("/dashboard")
-        } else if (username === "staff" && password === "staff") {
-            localStorage.setItem("token", "mock-token-staff")
-            localStorage.setItem("role", "STAFF")
-            router.push("/dashboard")
-        } else {
-            // Try real login if mock fails or strictly use real login
-            // loginMutation.mutate()
-            setError("Invalid mock credentials (try admin/admin)")
-        }
-    }
+
 
     return (
         <div className="min-h-screen flex items-center justify-center bg-slate-50">
@@ -59,7 +43,10 @@ export default function LoginPage() {
                     <CardTitle>Welcome Back</CardTitle>
                     <CardDescription>Sign in to your account to continue</CardDescription>
                 </CardHeader>
-                <form onSubmit={handleMockLogin}>
+                <form onSubmit={(e) => {
+                    e.preventDefault();
+                    loginMutation.mutate();
+                }}>
                     <CardContent className="space-y-4">
                         <div className="space-y-2">
                             <label htmlFor="username" className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
@@ -87,6 +74,10 @@ export default function LoginPage() {
                             />
                         </div>
                         {error && <p className="text-sm text-red-500">{error}</p>}
+                        <div className="text-center text-sm">
+                            <span className="text-muted-foreground">Don't have an account? </span>
+                            <a href="/register" className="text-primary hover:underline">Register</a>
+                        </div>
                     </CardContent>
                     <CardFooter>
                         <Button type="submit" className="w-full" disabled={loginMutation.isPending}>

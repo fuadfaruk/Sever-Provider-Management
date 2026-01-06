@@ -3,6 +3,7 @@ package com.example.serviceprovider.service;
 import com.example.serviceprovider.entity.User;
 import com.example.serviceprovider.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -18,12 +19,12 @@ public class UserService {
         return userRepository.findAll();
     }
 
-    public User createUser(User user) {
+    public User createUser(@NonNull User user) {
         // In a real app, encode password here
         return userRepository.save(user);
     }
 
-    public Optional<User> findByUsername(String username) {
+    public Optional<User> findByUsername(@NonNull String username) {
         return userRepository.findByUsername(username);
     }
 }

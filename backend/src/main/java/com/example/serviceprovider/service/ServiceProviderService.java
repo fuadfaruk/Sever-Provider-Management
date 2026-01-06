@@ -3,6 +3,7 @@ package com.example.serviceprovider.service;
 import com.example.serviceprovider.entity.ServiceProvider;
 import com.example.serviceprovider.repository.ServiceProviderRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -18,16 +19,17 @@ public class ServiceProviderService {
         return providerRepository.findAll();
     }
 
-    public Optional<ServiceProvider> getProviderById(Long id) {
+    public Optional<ServiceProvider> getProviderById(@NonNull Long id) {
         return providerRepository.findById(id);
     }
 
-    public ServiceProvider createProvider(ServiceProvider provider) {
+    public ServiceProvider createProvider(@NonNull ServiceProvider provider) {
         return providerRepository.save(provider);
     }
 
-    public ServiceProvider updateProvider(Long id, ServiceProvider providerDetails) {
-        ServiceProvider provider = providerRepository.findById(id).orElseThrow(() -> new RuntimeException("Provider not found"));
+    public ServiceProvider updateProvider(@NonNull Long id, @NonNull ServiceProvider providerDetails) {
+        ServiceProvider provider = providerRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Provider not found"));
         provider.setName(providerDetails.getName());
         provider.setSpecialization(providerDetails.getSpecialization());
         provider.setContactInfo(providerDetails.getContactInfo());
@@ -35,7 +37,7 @@ public class ServiceProviderService {
         return providerRepository.save(provider);
     }
 
-    public void deleteProvider(Long id) {
+    public void deleteProvider(@NonNull Long id) {
         providerRepository.deleteById(id);
     }
 }

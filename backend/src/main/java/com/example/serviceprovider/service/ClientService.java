@@ -3,6 +3,7 @@ package com.example.serviceprovider.service;
 import com.example.serviceprovider.entity.Client;
 import com.example.serviceprovider.repository.ClientRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -18,15 +19,15 @@ public class ClientService {
         return clientRepository.findAll();
     }
 
-    public Optional<Client> getClientById(Long id) {
+    public Optional<Client> getClientById(@NonNull Long id) {
         return clientRepository.findById(id);
     }
 
-    public Client createClient(Client client) {
+    public Client createClient(@NonNull Client client) {
         return clientRepository.save(client);
     }
 
-    public Client updateClient(Long id, Client clientDetails) {
+    public Client updateClient(@NonNull Long id, @NonNull Client clientDetails) {
         Client client = clientRepository.findById(id).orElseThrow(() -> new RuntimeException("Client not found"));
         client.setName(clientDetails.getName());
         client.setContactInfo(clientDetails.getContactInfo());
@@ -35,7 +36,7 @@ public class ClientService {
         return clientRepository.save(client);
     }
 
-    public void deleteClient(Long id) {
+    public void deleteClient(@NonNull Long id) {
         clientRepository.deleteById(id);
     }
 }

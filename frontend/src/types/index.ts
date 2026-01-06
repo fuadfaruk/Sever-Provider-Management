@@ -30,3 +30,8 @@ export interface Appointment {
     status: 'PENDING' | 'CONFIRMED' | 'COMPLETED' | 'CANCELLED';
     notes?: string;
 }
+
+export interface AuthResponse {
+    token: string;
+    role: 'ADMIN' | 'STAFF';
+}
