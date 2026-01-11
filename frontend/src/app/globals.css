@@ -22,68 +22,388 @@
 }
 
 :root {
+  /* Ceramic Theme Variables */
+  --ceramic-base: #ffffff;
+  --ceramic-shadow: #cbd5e1;
+  /* Darkened slightly for visibility on white */
+  --ceramic-highlight: #ffffff;
+  --accent-pneumatic: #3262fb;
+  --text-main: #1a1c1e;
+  --text-mono: #6c727a;
+  --surface-grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3ExternalIcon %3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+
+  /* Existing Variables (Preserved) */
   --background: #ffffff;
-  --foreground: #09090b; /* Zinc 950 */
-  --primary: #2563eb; /* Blue 600 */
+  /* Updated to pure white */
+  --foreground: #1a1c1e;
+  /* Updated to match theme text-main */
+  --primary: #3262fb;
+  /* Updated to match accent-pneumatic */
   --primary-foreground: #ffffff;
-  --secondary: #f4f4f5; /* Zinc 100 */
-  --secondary-foreground: #18181b; /* Zinc 900 */
-  --muted: #f4f4f5; /* Zinc 100 */
-  --muted-foreground: #71717a; /* Zinc 500 */
-  --accent: #f4f4f5; /* Zinc 100 */
-  --accent-foreground: #18181b; /* Zinc 900 */
-  --destructive: #ef4444; /* Red 500 */
+  --secondary: #f4f4f5;
+  /* Zinc 100 */
+  --secondary-foreground: #18181b;
+  /* Zinc 900 */
+  --muted: #f4f4f5;
+  /* Zinc 100 */
+  --muted-foreground: #71717a;
+  /* Zinc 500 */
+  --accent: #f4f4f5;
+  /* Zinc 100 */
+  --accent-foreground: #18181b;
+  /* Zinc 900 */
+  --destructive: #ef4444;
+  /* Red 500 */
   --destructive-foreground: #ffffff;
-  --border: #e4e4e7; /* Zinc 200 */
-  --input: #e4e4e7; /* Zinc 200 */
-  --ring: #2563eb; /* Blue 600 */
+  --border: #e4e4e7;
+  /* Zinc 200 */
+  --input: #e4e4e7;
+  /* Zinc 200 */
+  --ring: #3262fb;
+  /* Updated to match accent-pneumatic */
   --radius: 0.5rem;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #09090b; /* Zinc 950 */
-    --foreground: #fafafa; /* Zinc 50 */
-    --primary: #3b82f6; /* Blue 500 */
+    --background: #09090b;
+    /* Zinc 950 */
+    --foreground: #fafafa;
+    /* Zinc 50 */
+    --primary: #3b82f6;
+    /* Blue 500 */
     --primary-foreground: #ffffff;
-    --secondary: #27272a; /* Zinc 800 */
-    --secondary-foreground: #fafafa; /* Zinc 50 */
-    --muted: #27272a; /* Zinc 800 */
-    --muted-foreground: #a1a1aa; /* Zinc 400 */
-    --accent: #27272a; /* Zinc 800 */
-    --accent-foreground: #fafafa; /* Zinc 50 */
-    --destructive: #7f1d1d; /* Red 900 */
-    --destructive-foreground: #fafafa; /* Zinc 50 */
-    --border: #27272a; /* Zinc 800 */
-    --input: #27272a; /* Zinc 800 */
-    --ring: #1d4ed8; /* Blue 700 */
+    --secondary: #27272a;
+    /* Zinc 800 */
+    --secondary-foreground: #fafafa;
+    /* Zinc 50 */
+    --muted: #27272a;
+    /* Zinc 800 */
+    --muted-foreground: #a1a1aa;
+    /* Zinc 400 */
+    --accent: #27272a;
+    /* Zinc 800 */
+    --accent-foreground: #fafafa;
+    /* Zinc 50 */
+    --destructive: #7f1d1d;
+    /* Red 900 */
+    --destructive-foreground: #fafafa;
+    /* Zinc 50 */
+    --border: #27272a;
+    /* Zinc 800 */
+    --input: #27272a;
+    /* Zinc 800 */
+    --ring: #1d4ed8;
+    /* Blue 700 */
   }
 }
 
 body {
   background-color: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-jakarta), var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  /* Ceramic Theme Background - Set to pure white */
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-image: none;
+}
+
+/* The Ceramic Grain Overlay */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.03;
+  pointer-events: none;
+  background-image: var(--surface-grain);
+  z-index: 100;
 }
 
 /* Custom scrollbar for a cleaner look */
 ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-    background: transparent;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-    background: var(--muted-foreground);
-    border-radius: 4px;
-    opacity: 0.5;
+  background: var(--muted-foreground);
+  border-radius: 4px;
+  opacity: 0.5;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: var(--foreground);
+  background: var(--foreground);
+}
+
+/* Ceramic Theme Component Styles */
+
+.modular-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  /* Gap between grid items */
+  width: 900px;
+  max-width: 95%;
+  margin: 40px auto;
+  align-items: stretch;
+  /* Stretch items to match height */
+}
+
+/* Base Ceramic Block - The "Bevel" Effect */
+.ceramic-block {
+  background: var(--ceramic-base);
+  border-radius: 32px;
+  padding: 40px;
+  position: relative;
+
+  /* Strong, crisp bevel shadows */
+  box-shadow:
+    12px 12px 24px var(--ceramic-shadow),
+    -12px -12px 24px var(--ceramic-highlight),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.4);
+  /* Highlight edge */
+
+  /* Defined outline/border */
+  border: 1px solid rgba(255, 255, 255, 1);
+
+  z-index: 10;
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.ceramic-block:hover {
+  transform: translateY(-5px) scale(1.01);
+}
+
+.login-unit {
+  grid-column: span 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  z-index: 20;
+  /* Ensure form is on top */
+}
+
+.info-unit {
+  grid-column: span 1;
+  background: transparent;
+  /* Info side has no block bg, just text */
+  box-shadow: none;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 20px;
+}
+
+.brand-monogram {
+  font-family: var(--font-mono), monospace;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--text-mono);
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-monogram::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background: var(--accent-pneumatic);
+  border-radius: 2px;
+}
+
+/* Typography Overrides for Theme */
+.info-unit h1 {
+  font-weight: 800;
+  font-size: 3rem;
+  color: var(--text-main);
+  line-height: 1.1;
+  margin-bottom: 24px;
+  letter-spacing: -1px;
+}
+
+.sub-data {
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  color: var(--text-mono);
+  line-height: 1.6;
+}
+
+.input-module {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.input-module label {
+  display: block;
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-mono);
+  margin-bottom: 8px;
+  padding-left: 12px;
+  text-transform: uppercase;
+}
+
+/* Input Fields - Deep Inset Bevel */
+.ceramic-input {
+  width: 100%;
+  padding: 16px 20px;
+  background: #f0f3f7;
+  border: 1px solid transparent;
+  /* Placeholder for focus state */
+  border-radius: 16px;
+  font-family: var(--font-jakarta), sans-serif;
+  font-size: 16px;
+  color: var(--text-main);
+
+  /* Deep inset customization */
+  box-shadow:
+    inset 4px 4px 8px var(--ceramic-shadow),
+    inset -4px -4px 8px var(--ceramic-highlight);
+
+  outline: none;
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.ceramic-input:focus {
+  background: #fdfdfd;
+  box-shadow:
+    inset 2px 2px 4px var(--ceramic-shadow),
+    inset -2px -2px 4px var(--ceramic-highlight);
+  border-color: var(--accent-pneumatic);
+}
+
+/* Buttons - Pop-out Bevel */
+.btn-pneumatic {
+  margin-top: 20px;
+  width: 100%;
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  /* Subtle border */
+  border-radius: 16px;
+  background: var(--ceramic-base);
+  color: var(--accent-pneumatic);
+  font-family: var(--font-jakarta), sans-serif;
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+
+  /* Pop-out shadow */
+  box-shadow:
+    8px 8px 16px var(--ceramic-shadow),
+    -8px -8px 16px var(--ceramic-highlight);
+
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  text-transform: uppercase;
+}
+
+.btn-pneumatic:active {
+  transform: scale(0.96);
+  box-shadow:
+    2px 2px 5px var(--ceramic-shadow),
+    -2px -2px 5px var(--ceramic-highlight);
+}
+
+.btn-pneumatic::after {
+  content: "→";
+  margin-left: 10px;
+  transition: transform 0.3s ease;
+  display: inline-block;
+}
+
+.btn-pneumatic:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    10px 10px 20px var(--ceramic-shadow),
+    -10px -10px 20px var(--ceramic-highlight);
+}
+
+.btn-pneumatic:active {
+  transform: translateY(1px);
+  box-shadow:
+    4px 4px 8px var(--ceramic-shadow),
+    -4px -4px 8px var(--ceramic-highlight);
+}
+
+.joint-line {
+  position: absolute;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-pneumatic), transparent);
+  width: 100px;
+  top: 60px;
+  /* Adjusted position */
+  right: -50px;
+  z-index: 5;
+  opacity: 0.5;
+}
+
+.status-module {
+  margin-top: 40px;
+  border-top: 2px solid rgba(0, 0, 0, 0.05);
+  /* Thicker line */
+  padding-top: 20px;
+}
+
+.float-decoration {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: var(--ceramic-base);
+  box-shadow: 10px 10px 30px var(--ceramic-shadow), -10px -10px 30px var(--ceramic-highlight);
+  z-index: -1;
+  animation: float 8s infinite ease-in-out;
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  50% {
+    transform: translate(-20px, 30px);
+  }
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .modular-grid {
+    grid-template-columns: 1fr;
+    width: 100%;
+    padding: 0 20px;
+    margin: 20px 0;
+  }
+
+  .info-unit {
+    order: -1;
+    padding: 0 10px;
+    margin-bottom: 10px;
+    text-align: center;
+    align-items: center;
+  }
+
+  .brand-monogram {
+    justify-content: center;
+  }
 }

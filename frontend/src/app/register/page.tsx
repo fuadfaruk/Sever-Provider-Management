@@ -3,11 +3,8 @@
 import { useState } from "react"
 import { useRouter } from "next/navigation"
 import { useMutation } from "@tanstack/react-query"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
+import Link from "next/link"
 import api from "@/lib/api"
-import { AuthResponse } from "@/types"
 
 export default function RegisterPage() {
     const router = useRouter()
@@ -17,7 +14,6 @@ export default function RegisterPage() {
 
     const registerMutation = useMutation({
         mutationFn: async () => {
-            // In a real app we might want to let the user pick a role or default it in backend
             const response = await api.post("/auth/register", { username, password, role: "STAFF" })
             return response.data
         },
@@ -47,52 +43,90 @@ export default function RegisterPage() {
     }
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-slate-50">
-            <Card className="w-full max-w-md">
-                <CardHeader>
-                    <CardTitle>Create an Account</CardTitle>
-                    <CardDescription>Enter your details below to create your account</CardDescription>
-                </CardHeader>
-                <form onSubmit={handleRegister}>
-                    <CardContent className="space-y-4">
-                        <div className="space-y-2">
-                            <label htmlFor="username" className="text-sm font-medium leading-none">
-                                Username
-                            </label>
-                            <Input
+        <div className="min-h-screen flex items-center justify-center overflow-hidden relative bg-white">
+
+            <main className="modular-grid">
+                {/* Brand / Meta Section */}
+                <section className="info-unit">
+                    <div>
+                        <div className="brand-monogram">Pneumatic.Core // 02</div>
+                        <h1>Protocol<br />Deployment</h1>
+                        <p className="sub-data" style={{ marginTop: '20px', maxWidth: '280px' }}>
+                            Initialize new entity credentials for the ceramic grid.
+                            <br /><br />
+                            STATUS: NODE_WAITING<br />
+                            ENCRYPTION: RSA-8192_GEN
+                        </p>
+                    </div>
+
+                    <div className="status-module">
+                        <div className="sub-data">
+                            <span style={{ color: 'var(--accent-pneumatic)' }}>●</span> REGISTER_MODE: ACTIVE<br />
+                            <span style={{ opacity: 0.5 }}>LOCATION: CLUSTER_09</span>
+                        </div>
+                    </div>
+                </section>
+
+                {/* Form Section */}
+                <section className="ceramic-block login-unit">
+                    <div className="joint-line"></div>
+
+                    <form onSubmit={handleRegister}>
+                        <div className="input-module">
+                            <label htmlFor="username">Identity Designation</label>
+                            <input
+                                type="text"
                                 id="username"
+                                className="ceramic-input"
+                                placeholder="NEW_ENTITY_ID"
                                 value={username}
                                 onChange={(e) => setUsername(e.target.value)}
-                                placeholder="Choose a username"
                                 required
                             />
                         </div>
-                        <div className="space-y-2">
-                            <label htmlFor="password" className="text-sm font-medium leading-none">
-                                Password
-                            </label>
-                            <Input
-                                id="password"
+
+                        <div className="input-module">
+                            <label htmlFor="password">Access Cipher</label>
+                            <input
                                 type="password"
+                                id="password"
+                                className="ceramic-input"
+                                placeholder="••••••••"
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
-                                placeholder="******"
                                 required
                             />
                         </div>
-                        {error && <p className="text-sm text-red-500">{error}</p>}
-                    </CardContent>
-                    <CardFooter className="flex flex-col space-y-2">
-                        <Button type="submit" className="w-full" disabled={registerMutation.isPending}>
-                            {registerMutation.isPending ? "Creating account..." : "Register"}
-                        </Button>
-                        <div className="text-center text-sm">
-                            <span className="text-muted-foreground">Already have an account? </span>
-                            <a href="/login" className="text-primary hover:underline">Sign In</a>
+
+                        {error && (
+                            <div className="sub-data" style={{ color: 'var(--destructive)', marginTop: '10px' }}>
+                                [ERROR] {error}
+                            </div>
+                        )}
+
+                        <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', marginTop: '20px' }}>
+                            <div className="text-center text-sm">
+                                <span className="sub-data">Already synchronized? </span>
+                                <Link href="/login" className="sub-data" style={{ color: 'var(--accent-pneumatic)', cursor: 'pointer' }}>
+                                    Sign In
+                                </Link>
+                            </div>
                         </div>
-                    </CardFooter>
-                </form>
-            </Card>
+
+                        <button
+                            type="submit"
+                            className="btn-pneumatic"
+                            disabled={registerMutation.isPending}
+                        >
+                            {registerMutation.isPending ? "INITIALIZING..." : "REGISTER UNIT"}
+                        </button>
+                    </form>
+
+                    <div style={{ marginTop: '10px', fontSize: '9px', fontFamily: 'var(--font-mono)', color: '#ccd0d5', textAlign: 'center' }}>
+                        NEW ENTITY REGISTRATION PORTAL ALPHA
+                    </div>
+                </section>
+            </main>
         </div>
     )
 }
