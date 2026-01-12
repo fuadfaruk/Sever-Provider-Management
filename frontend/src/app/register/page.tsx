@@ -49,20 +49,19 @@ export default function RegisterPage() {
                 {/* Brand / Meta Section */}
                 <section className="info-unit">
                     <div>
-                        <div className="brand-monogram">Pneumatic.Core // 02</div>
-                        <h1>Protocol<br />Deployment</h1>
+                        <div className="brand-monogram">CREATE ACCOUNT</div>
+                        <h1>Join the<br />Platform</h1>
                         <p className="sub-data" style={{ marginTop: '20px', maxWidth: '280px' }}>
-                            Initialize new entity credentials for the ceramic grid.
+                            Create your credentials to start managing your service operations.
                             <br /><br />
-                            STATUS: NODE_WAITING<br />
-                            ENCRYPTION: RSA-8192_GEN
+                            Enter your details to register as a new user.
                         </p>
                     </div>
 
                     <div className="status-module">
                         <div className="sub-data">
-                            <span style={{ color: 'var(--accent-pneumatic)' }}>●</span> REGISTER_MODE: ACTIVE<br />
-                            <span style={{ opacity: 0.5 }}>LOCATION: CLUSTER_09</span>
+                            <span style={{ color: 'var(--accent-pneumatic)' }}>●</span> REGISTRATION: OPEN<br />
+                            <span style={{ opacity: 0.5 }}>SECURE ENROLLMENT</span>
                         </div>
                     </div>
                 </section>
@@ -73,12 +72,12 @@ export default function RegisterPage() {
 
                     <form onSubmit={handleRegister}>
                         <div className="input-module">
-                            <label htmlFor="username">Identity Designation</label>
+                            <label htmlFor="username">Username</label>
                             <input
                                 type="text"
                                 id="username"
                                 className="ceramic-input"
-                                placeholder="NEW_ENTITY_ID"
+                                placeholder="Enter username"
                                 value={username}
                                 onChange={(e) => setUsername(e.target.value)}
                                 required
@@ -86,7 +85,7 @@ export default function RegisterPage() {
                         </div>
 
                         <div className="input-module">
-                            <label htmlFor="password">Access Cipher</label>
+                            <label htmlFor="password">Password</label>
                             <input
                                 type="password"
                                 id="password"
@@ -106,7 +105,7 @@ export default function RegisterPage() {
 
                         <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', marginTop: '20px' }}>
                             <div className="text-center text-sm">
-                                <span className="sub-data">Already synchronized? </span>
+                                <span className="sub-data">Already have an account? </span>
                                 <Link href="/login" className="sub-data" style={{ color: 'var(--accent-pneumatic)', cursor: 'pointer' }}>
                                     Sign In
                                 </Link>
@@ -115,15 +114,15 @@ export default function RegisterPage() {
 
                         <button
                             type="submit"
-                            className="btn-pneumatic"
+                            className="btn-pneumatic ceramic-active"
                             disabled={registerMutation.isPending}
                         >
-                            {registerMutation.isPending ? "INITIALIZING..." : "REGISTER UNIT"}
+                            {registerMutation.isPending ? "REGISTERING..." : "CREATE ACCOUNT"}
                         </button>
                     </form>
 
                     <div style={{ marginTop: '10px', fontSize: '9px', fontFamily: 'var(--font-mono)', color: '#ccd0d5', textAlign: 'center' }}>
-                        NEW ENTITY REGISTRATION PORTAL ALPHA
+                        NEW USER REGISTRATION PORTAL
                     </div>
                 </section>
             </main>

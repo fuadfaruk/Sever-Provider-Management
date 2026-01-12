@@ -21,6 +21,7 @@ export default function LoginPage() {
         onSuccess: (data) => {
             localStorage.setItem("token", data.token)
             localStorage.setItem("role", data.role)
+            localStorage.setItem("username", username)
             router.push("/dashboard")
         },
         onError: (err: any) => {
@@ -41,20 +42,19 @@ export default function LoginPage() {
                 {/* Brand / Meta Section */}
                 <section className="info-unit">
                     <div>
-                        <div className="brand-monogram">Pneumatic.Core // 01</div>
-                        <h1>Architectural<br />Access</h1>
+                        <div className="brand-monogram">SECURE ACCESS</div>
+                        <h1>User<br />Login</h1>
                         <p className="sub-data" style={{ marginTop: '20px', maxWidth: '280px' }}>
-                            Secure modular uplink for ceramic-based neural interfaces.
+                            Access your dashboard to manage clients, providers, and appointments.
                             <br /><br />
-                            LATENCY: 0.002ms<br />
-                            ENCRYPTION: RSA-8192_GEN
+                            Enter your credentials to continue.
                         </p>
                     </div>
 
                     <div className="status-module">
                         <div className="sub-data">
-                            <span style={{ color: 'var(--accent-pneumatic)' }}>●</span> SYSTEM_STATE: NOMINAL<br />
-                            <span style={{ opacity: 0.5 }}>LOCATION: CLUSTER_09</span>
+                            <span style={{ color: 'var(--accent-pneumatic)' }}>●</span> SYSTEM STATUS: ONLINE<br />
+                            <span style={{ opacity: 0.5 }}>AUTHORIZATION REQUIRED</span>
                         </div>
                     </div>
                 </section>
@@ -65,12 +65,12 @@ export default function LoginPage() {
 
                     <form onSubmit={handleSubmit}>
                         <div className="input-module">
-                            <label htmlFor="identity">Entity Identity</label>
+                            <label htmlFor="identity">Username</label>
                             <input
                                 type="text"
                                 id="identity"
                                 className="ceramic-input"
-                                placeholder="A_001_X"
+                                placeholder="Enter username"
                                 value={username}
                                 onChange={(e) => setUsername(e.target.value)}
                                 required
@@ -78,7 +78,7 @@ export default function LoginPage() {
                         </div>
 
                         <div className="input-module">
-                            <label htmlFor="key">Access Cipher</label>
+                            <label htmlFor="key">Password</label>
                             <input
                                 type="password"
                                 id="key"
@@ -97,24 +97,24 @@ export default function LoginPage() {
                         )}
 
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0 10px', marginTop: '10px' }}>
-                            <span className="sub-data" style={{ cursor: 'pointer' }}>Lost Cipher?</span>
+                            <span className="sub-data" style={{ cursor: 'pointer' }}>Forgot password?</span>
                             <Link href="/register" className="sub-data" style={{ cursor: 'pointer', color: 'var(--accent-pneumatic)' }}>
-                                Register Unit
+                                Create Account
                             </Link>
                         </div>
 
                         <button
                             type="submit"
-                            className="btn-pneumatic"
+                            className="btn-pneumatic ceramic-active"
                             id="submitBtn"
                             disabled={loginMutation.isPending}
                         >
-                            {loginMutation.isPending ? "PRESSURIZING..." : "INITIATE SEQUENCE"}
+                            {loginMutation.isPending ? "SIGNING IN..." : "SIGN IN"}
                         </button>
                     </form>
 
                     <div style={{ marginTop: '10px', fontSize: '9px', fontFamily: 'var(--font-mono)', color: '#ccd0d5', textAlign: 'center' }}>
-                        PROTECTED BY BIOMETRIC-HEURISTIC LAYER 4
+                        SECURE ENCRYPTED AUTHENTICATION
                     </div>
                 </section>
             </main>

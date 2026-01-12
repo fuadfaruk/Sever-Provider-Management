@@ -25,9 +25,8 @@ export function Sidebar() {
     return (
         <div className="flex flex-col h-screen w-72 bg-white border-r border-[#e2e8f0] relative z-20">
             <div className="p-8 pb-10">
-                <div className="brand-monogram">ServicePro // CORE</div>
                 <h1 className="text-xl font-extrabold tracking-tight text-black mt-2" style={{ fontFamily: 'var(--font-jakarta)' }}>
-                    PNEUMATIC_MGMT
+                    Service Management
                 </h1>
             </div>
 
@@ -40,9 +39,9 @@ export function Sidebar() {
                             key={item.href}
                             href={item.href}
                             className={cn(
-                                "group flex items-center justify-between px-4 py-3 rounded-2xl transition-all duration-300",
+                                "group flex items-center justify-between px-4 py-3 rounded-2xl transition-all duration-300 ceramic-active",
                                 isActive
-                                    ? "bg-white shadow-[4px_4px_10px_var(--ceramic-shadow)] border border-white"
+                                    ? "ceramic-inset"
                                     : "hover:bg-[#f8fafc] text-[var(--text-mono)]"
                             )}
                         >
@@ -67,11 +66,11 @@ export function Sidebar() {
             <div className="p-6 mt-auto border-t border-[#f1f5f9]">
                 <button
                     onClick={handleLogout}
-                    className="flex w-full items-center justify-between px-4 py-3 text-xs font-bold tracking-widest text-[#ef4444] hover:bg-[#fff1f1] rounded-2xl transition-all duration-300"
+                    className="flex w-full items-center justify-between px-4 py-3 text-xs font-bold tracking-widest text-[#ef4444] hover:bg-[#fff1f1] rounded-2xl transition-all duration-300 ceramic-active"
                 >
                     <div className="flex items-center gap-3">
                         <LogOut className="w-4 h-4" />
-                        <span>TERMINATE_SESSION</span>
+                        <span>LOGOUT</span>
                     </div>
                 </button>
             </div>

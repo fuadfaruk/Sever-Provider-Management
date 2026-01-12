@@ -21,6 +21,21 @@
   --radius-sm: calc(var(--radius) - 4px);
 }
 
+.ceramic-inset {
+  background: #f0f3f7;
+  box-shadow:
+    inset 4px 4px 8px var(--ceramic-shadow),
+    inset -4px -4px 8px var(--ceramic-highlight);
+  border: 1px solid transparent;
+}
+
+.ceramic-active:active {
+  box-shadow:
+    inset 4px 4px 8px var(--ceramic-shadow),
+    inset -4px -4px 8px var(--ceramic-highlight);
+  transform: scale(0.98);
+}
+
 :root {
   /* Ceramic Theme Variables */
   --ceramic-base: #ffffff;
@@ -317,10 +332,10 @@ body::before {
 }
 
 .btn-pneumatic:active {
-  transform: scale(0.96);
+  transform: scale(0.97);
   box-shadow:
-    2px 2px 5px var(--ceramic-shadow),
-    -2px -2px 5px var(--ceramic-highlight);
+    inset 4px 4px 8px var(--ceramic-shadow),
+    inset -4px -4px 8px var(--ceramic-highlight);
 }
 
 .btn-pneumatic::after {
