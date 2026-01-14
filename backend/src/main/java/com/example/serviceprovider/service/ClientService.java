@@ -1,6 +1,7 @@
 package com.example.serviceprovider.service;
 
 import com.example.serviceprovider.entity.Client;
+import com.example.serviceprovider.entity.User;
 import com.example.serviceprovider.repository.ClientRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.lang.NonNull;
@@ -15,8 +16,8 @@ public class ClientService {
     @Autowired
     private ClientRepository clientRepository;
 
-    public List<Client> getAllClients() {
-        return clientRepository.findAll();
+    public List<Client> getAllClients(User user) {
+        return clientRepository.findByUser(user);
     }
 
     public Optional<Client> getClientById(@NonNull Long id) {

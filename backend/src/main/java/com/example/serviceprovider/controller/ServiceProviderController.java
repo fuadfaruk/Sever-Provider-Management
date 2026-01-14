@@ -2,8 +2,12 @@ package com.example.serviceprovider.controller;
 
 import com.example.serviceprovider.entity.ServiceProvider;
 import com.example.serviceprovider.service.ServiceProviderService;
+import com.example.serviceprovider.entity.User;
+import com.example.serviceprovider.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.lang.NonNull;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -16,9 +20,19 @@ public class ServiceProviderController {
     @Autowired
     private ServiceProviderService providerService;
 
+    @Autowired
+    private UserRepository userRepository;
+
+    private User getAuthenticatedUser() {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String username = authentication.getName();
+        return userRepository.findByUsername(username)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+    }
+
     @GetMapping
     public List<ServiceProvider> getAllProviders() {
-        return providerService.getAllProviders();
+        return providerService.getAllProviders(getAuthenticatedUser());
     }
 
     @GetMapping("/{id}")
@@ -28,6 +42,7 @@ public class ServiceProviderController {
 
     @PostMapping
     public ServiceProvider createProvider(@NonNull @RequestBody ServiceProvider provider) {
+        provider.setUser(getAuthenticatedUser());
         return providerService.createProvider(provider);
     }
 

@@ -19,4 +19,8 @@ public class ServiceProvider {
     private String contactInfo;
 
     private String availability; // e.g., "Mon-Fri 9-5"
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
 }

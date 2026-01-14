@@ -21,6 +21,10 @@ public class Client {
     @Enumerated(EnumType.STRING)
     private Status status;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
+
     public enum Status {
         ACTIVE,
         INACTIVE

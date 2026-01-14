@@ -9,24 +9,38 @@ import { Plus, Search, Trash2, Edit } from "lucide-react"
 import api from "@/lib/api"
 import { Client } from "@/types"
 
+import { ClientDialog } from "./client-dialog"
+
 export default function ClientsPage() {
     const queryClient = useQueryClient()
-    const [isDialogOpen, setIsDialogOpen] = useState(false) // In a real app, use a Dialog component
+    const [isDialogOpen, setIsDialogOpen] = useState(false)
     const [searchTerm, setSearchTerm] = useState("")
 
     const { data: clients, isLoading } = useQuery({
         queryKey: ["clients"],
         queryFn: async () => {
-            // Mock data if backend fails/not ready
-            try {
-                const res = await api.get<Client[]>("/clients")
-                return res.data
-            } catch (e) {
-                return [
-                    { id: 1, name: "Acme Corp", contactInfo: "john@acme.com", address: "123 Main St", status: "ACTIVE" },
-                    { id: 2, name: "Globex", contactInfo: "jane@globex.com", address: "456 Elm St", status: "INACTIVE" },
-                ] as Client[]
-            }
+            const res = await api.get<Client[]>("/clients")
+            return res.data
+        },
+    })
+
+    const addClientMutation = useMutation({
+        mutationFn: async (newClient: Partial<Client>) => {
+            const res = await api.post<Client>("/clients", newClient)
+            return res.data
+        },
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ["clients"] })
+            setIsDialogOpen(false)
+        },
+    })
+
+    const deleteClientMutation = useMutation({
+        mutationFn: async (id: number) => {
+            await api.delete(`/clients/${id}`)
+        },
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ["clients"] })
         },
     })
 
@@ -86,15 +100,15 @@ export default function ClientsPage() {
                                             <td className="px-4 py-3">{client.address}</td>
                                             <td className="px-4 py-3">
                                                 <span className={`inline-flex items-center rounded-full px-2 py-1 text-xs font-medium ring-1 ring-inset ${client.status === 'ACTIVE'
-                                                        ? 'bg-green-50 text-green-700 ring-green-600/20'
-                                                        : 'bg-slate-50 text-slate-600 ring-slate-500/10'
+                                                    ? 'bg-green-50 text-green-700 ring-green-600/20'
+                                                    : 'bg-slate-50 text-slate-600 ring-slate-500/10'
                                                     }`}>
                                                     {client.status}
                                                 </span>
                                             </td>
                                             <td className="px-4 py-3 text-right space-x-2">
                                                 <Button variant="ghost" size="sm"><Edit className="h-4 w-4 text-slate-500" /></Button>
-                                                <Button variant="ghost" size="sm"><Trash2 className="h-4 w-4 text-red-500" /></Button>
+                                                <Button variant="ghost" size="sm" onClick={() => deleteClientMutation.mutate(client.id)}><Trash2 className="h-4 w-4 text-red-500" /></Button>
                                             </td>
                                         </tr>
                                     ))
@@ -104,6 +118,13 @@ export default function ClientsPage() {
                     </div>
                 </CardContent>
             </Card>
+
+            <ClientDialog
+                open={isDialogOpen}
+                onOpenChange={setIsDialogOpen}
+                onSubmit={(client) => addClientMutation.mutate(client)}
+                isLoading={addClientMutation.isPending}
+            />
         </div>
     )
 }

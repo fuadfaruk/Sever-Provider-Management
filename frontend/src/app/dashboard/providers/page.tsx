@@ -1,29 +1,45 @@
 "use client"
 
 import { useState } from "react"
-import { useQuery } from "@tanstack/react-query"
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Plus, Search, Trash2, Edit } from "lucide-react"
 import api from "@/lib/api"
 import { ServiceProvider } from "@/types"
+import { ProviderDialog } from "./provider-dialog"
 
 export default function ProvidersPage() {
+    const queryClient = useQueryClient()
+    const [isDialogOpen, setIsDialogOpen] = useState(false)
     const [searchTerm, setSearchTerm] = useState("")
 
     const { data: providers, isLoading } = useQuery({
         queryKey: ["providers"],
         queryFn: async () => {
-            try {
-                const res = await api.get<ServiceProvider[]>("/providers")
-                return res.data
-            } catch (e) {
-                return [
-                    { id: 1, name: "Alice Smith", specialization: "Plumbing", contactInfo: "alice@plumb.com", availability: "Mon-Fri" },
-                    { id: 2, name: "Bob Jones", specialization: "Electrical", contactInfo: "bob@electric.com", availability: "Weekends" },
-                ] as ServiceProvider[]
-            }
+            const res = await api.get<ServiceProvider[]>("/providers")
+            return res.data
+        },
+    })
+
+    const addProviderMutation = useMutation({
+        mutationFn: async (newProvider: Partial<ServiceProvider>) => {
+            const res = await api.post<ServiceProvider>("/providers", newProvider)
+            return res.data
+        },
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ["providers"] })
+            setIsDialogOpen(false)
+        },
+    })
+
+    const deleteProviderMutation = useMutation({
+        mutationFn: async (id: number) => {
+            await api.delete(`/providers/${id}`)
+        },
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ["providers"] })
         },
     })
 
@@ -37,7 +53,7 @@ export default function ProvidersPage() {
         <div className="space-y-6">
             <div className="flex items-center justify-between">
                 <h1 className="text-3xl font-bold tracking-tight text-slate-900">Service Providers</h1>
-                <Button>
+                <Button onClick={() => setIsDialogOpen(true)}>
                     <Plus className="mr-2 h-4 w-4" />
                     Add Provider
                 </Button>
@@ -89,7 +105,13 @@ export default function ProvidersPage() {
                                             <td className="px-4 py-3 text-slate-500">{provider.availability}</td>
                                             <td className="px-4 py-3 text-right space-x-2">
                                                 <Button variant="ghost" size="sm"><Edit className="h-4 w-4 text-slate-500" /></Button>
-                                                <Button variant="ghost" size="sm"><Trash2 className="h-4 w-4 text-red-500" /></Button>
+                                                <Button
+                                                    variant="ghost"
+                                                    size="sm"
+                                                    onClick={() => deleteProviderMutation.mutate(provider.id)}
+                                                >
+                                                    <Trash2 className="h-4 w-4 text-red-500" />
+                                                </Button>
                                             </td>
                                         </tr>
                                     ))
@@ -99,6 +121,13 @@ export default function ProvidersPage() {
                     </div>
                 </CardContent>
             </Card>
+
+            <ProviderDialog
+                open={isDialogOpen}
+                onOpenChange={setIsDialogOpen}
+                onSubmit={(provider) => addProviderMutation.mutate(provider)}
+                isLoading={addProviderMutation.isPending}
+            />
         </div>
     )
 }
